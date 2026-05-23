@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-img-container" onclick="document.getElementById('profile-upload').click();">
+                    <!-- ใส่รูปภาพของคุณที่นี่ -->
+                    <img src="https://via.placeholder.com/150" alt="Profile Image" class="profile-img" id="profile-display">
+                    <div class="upload-overlay">เปลี่ยนรูป</div>
+                </div>
+                <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+                <h1 id="user-name" contenteditable="true">Portfolio</h1>
+                <p class="subtitle" id="user-subtitle" contenteditable="true">ยินดีต้อนรับสู่พื้นที่เก็บผลงานของฉัน</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="about" class="section">
+            <h2 contenteditable="true">เกี่ยวกับฉัน</h2>
+            <p id="about-text" contenteditable="true">เขียนบรรยายเกี่ยวกับตัวคุณที่นี่ เช่น คุณเป็นใคร ทำอะไรอยู่ และมีความสนใจในด้านไหน คุณสามารถแก้ไขข้อความนี้ได้ตามต้องการในไฟล์ index.html</p>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 contenteditable="true">ทักษะของฉัน</h2>
+            <ul class="skills-list" id="skills-list">
+                <li contenteditable="true">HTML / CSS</li>
+                <li contenteditable="true">JavaScript</li>
+                <li contenteditable="true">Graphic Design</li>
+                <li contenteditable="true">Project Management</li>
+            </ul>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 contenteditable="true">ผลงาน</h2>
+            <div class="projects-grid" id="projects-grid">
+                <div class="project-card">
+                    <h3 contenteditable="true">ชื่อผลงาน 1</h3>
+                    <p contenteditable="true">คำอธิบายสั้นๆ เกี่ยวกับโปรเจกต์นี้</p>
+                </div>
+                <div class="project-card">
+                    <h3 contenteditable="true">ชื่อผลงาน 2</h3>
+                    <p contenteditable="true">คำอธิบายสั้นๆ เกี่ยวกับโปรเจกต์นี้</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 contenteditable="true">ติดต่อฉัน</h2>
+            <p id="contact-email" contenteditable="true">Email: yourname@example.com</p>
+            <p id="contact-linkedin" contenteditable="true">LinkedIn: linkedin.com/in/yourname</p>
+        </section>
+    </main>
+
+    <div class="edit-controls">
+        <button id="save-btn" class="btn">บันทึกข้อมูล</button>
+        <span id="save-status"></span>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
