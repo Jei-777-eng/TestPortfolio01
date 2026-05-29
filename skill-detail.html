@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดทักษะ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container" style="padding-top: 80px;">
+        <a href="index.html" class="btn-link" style="margin-bottom: 20px; display: inline-block;">&larr; กลับหน้าหลัก</a>
+        
+        <article class="section reveal active">
+            <h1 id="skill-name">ทักษะ</h1>
+            <div class="subtitle" style="margin-top: 20px;">
+                <p>ระดับความชำนาญ: เชี่ยวชาญ</p>
+                <p id="skill-description">รายละเอียดเชิงลึกเกี่ยวกับทักษะนี้...</p>
+            </div>
+            
+            <div style="margin-top: 40px; display: grid; gap: 20px;">
+                <div style="padding: 20px; background: var(--surface-color); border-radius: 12px; border: 1px solid var(--border-color);">
+                    <h3>ประสบการณ์การใช้งาน</h3>
+                    <p>อธิบายว่าคุณได้ใช้ทักษะนี้ในโปรเจกต์ไหนบ้าง หรือมีประสบการณ์การทำงานจริงอย่างไร</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            if (name) {
+                document.getElementById('skill-name').textContent = name;
+                document.title = `ทักษะ: ${name}`;
+                document.getElementById('skill-description').textContent = `คุณสามารถเขียนรายละเอียดเชิงลึกเกี่ยวกับ ${name} ได้ที่นี่ เพื่อแสดงถึงความเชี่ยวชาญของคุณ`;
+            }
+        });
+    </script>
+</body>
+</html>

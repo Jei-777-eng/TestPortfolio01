@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดโปรเจกต์</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container" style="padding-top: 80px;">
+        <a href="index.html" class="btn-link" style="margin-bottom: 20px; display: inline-block;">&larr; กลับหน้าหลัก</a>
+        
+        <article class="section reveal active">
+            <h1 id="project-title">ชื่อโปรเจกต์</h1>
+            <div id="project-img-container" style="margin: 30px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color);">
+                <img id="project-img" src="https://via.placeholder.com/800x400" alt="Project Image" style="width: 100%; height: auto; display: block;">
+            </div>
+            
+            <div class="subtitle" style="line-height: 1.8;">
+                <h3>คำอธิบายโปรเจกต์</h3>
+                <p id="project-desc">โหลดรายละเอียด...</p>
+            </div>
+
+            <div style="margin-top: 40px; padding: 20px; background: var(--surface-color); border-radius: 12px; border: 1px solid var(--border-color);">
+                <h3>เทคโนโลยีที่ใช้</h3>
+                <p>ใส่รายการเทคโนโลยีที่ใช้ในโปรเจกต์นี้ เช่น React, Node.js, MongoDB</p>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const title = urlParams.get('title');
+            
+            const savedData = localStorage.getItem('portfolioDataV2');
+            if (savedData && title) {
+                const data = JSON.parse(savedData);
+                const project = data.projects.find(p => p.title === title);
+                
+                if (project) {
+                    document.getElementById('project-title').textContent = project.title;
+                    document.getElementById('project-desc').innerHTML = project.description;
+                    if (project.image) {
+                        document.getElementById('project-img').src = project.image;
+                    }
+                    document.title = `โปรเจกต์: ${project.title}`;
+                } else {
+                    document.getElementById('project-title').textContent = title;
+                }
+            } else if (title) {
+                 document.getElementById('project-title').textContent = title;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 </head>
 <body>
 
-    <header class="hero">
+    <header class="hero reveal">
         <div class="container">
             <div class="header-content">
                 <div class="profile-img-container" onclick="document.getElementById('profile-upload').click();">
@@ -27,36 +27,51 @@
     </header>
 
     <main class="container">
-        <section id="about" class="section">
+        <section id="about" class="section reveal">
             <h2 contenteditable="true">เกี่ยวกับฉัน</h2>
             <p id="about-text" contenteditable="true">เขียนบรรยายเกี่ยวกับตัวคุณที่นี่ เช่น คุณเป็นใคร ทำอะไรอยู่ และมีความสนใจในด้านไหน คุณสามารถแก้ไขข้อความนี้ได้ตามต้องการในไฟล์ index.html</p>
+            <a href="about-detail.html" class="btn-link">อ่านเพิ่มเติม &rarr;</a>
         </section>
 
-        <section id="skills" class="section">
-            <h2 contenteditable="true">ทักษะของฉัน</h2>
+        <section id="skills" class="section reveal">
+            <div class="section-header">
+                <h2 contenteditable="true">ทักษะของฉัน</h2>
+                <button id="add-skill-btn" class="btn btn-secondary">+ เพิ่มทักษะ</button>
+            </div>
             <ul class="skills-list" id="skills-list">
-                <li contenteditable="true">HTML / CSS</li>
-                <li contenteditable="true">JavaScript</li>
-                <li contenteditable="true">Graphic Design</li>
-                <li contenteditable="true">Project Management</li>
+                <li class="skill-item">
+                    <span contenteditable="true">HTML / CSS</span>
+                    <span class="remove-skill">&times;</span>
+                </li>
+                <li class="skill-item">
+                    <span contenteditable="true">JavaScript</span>
+                    <span class="remove-skill">&times;</span>
+                </li>
             </ul>
         </section>
 
-        <section id="projects" class="section">
-            <h2 contenteditable="true">ผลงาน</h2>
+        <section id="projects" class="section reveal">
+            <div class="section-header">
+                <h2 contenteditable="true">ผลงานและโปรเจกต์</h2>
+                <button id="add-project-btn" class="btn btn-secondary">+ เพิ่มผลงาน</button>
+            </div>
+            <input type="file" id="project-img-upload" accept="image/*" style="display: none;">
             <div class="projects-grid" id="projects-grid">
                 <div class="project-card">
-                    <h3 contenteditable="true">ชื่อผลงาน 1</h3>
-                    <p contenteditable="true">คำอธิบายสั้นๆ เกี่ยวกับโปรเจกต์นี้</p>
-                </div>
-                <div class="project-card">
-                    <h3 contenteditable="true">ชื่อผลงาน 2</h3>
-                    <p contenteditable="true">คำอธิบายสั้นๆ เกี่ยวกับโปรเจกต์นี้</p>
+                    <button class="remove-project">&times;</button>
+                    <div class="project-cover">
+                        <img src="https://via.placeholder.com/400x200" alt="Project Cover">
+                        <div class="project-cover-overlay">เปลี่ยนภาพปก</div>
+                    </div>
+                    <div class="project-info">
+                        <h3 contenteditable="true">ชื่อผลงาน</h3>
+                        <p contenteditable="true">คำอธิบายสั้นๆ เกี่ยวกับโปรเจกต์นี้ คุณสามารถคลิกที่ภาพเพื่อเปลี่ยนภาพปกได้</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="section">
+        <section id="contact" class="section reveal">
             <h2 contenteditable="true">ติดต่อฉัน</h2>
             <p id="contact-email" contenteditable="true">Email: yourname@example.com</p>
             <p id="contact-linkedin" contenteditable="true">LinkedIn: linkedin.com/in/yourname</p>

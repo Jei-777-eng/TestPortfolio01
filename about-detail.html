@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกี่ยวกับฉัน - Detail</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container" style="padding-top: 80px;">
+        <a href="index.html" class="btn-link" style="margin-bottom: 20px; display: inline-block;">&larr; กลับหน้าหลัก</a>
+        
+        <article class="section reveal active">
+            <h1 id="detail-title">เกี่ยวกับฉัน</h1>
+            <div id="detail-content" class="subtitle" style="margin-top: 20px; line-height: 1.8;">
+                <!-- เนื้อหาจะถูกโหลดจาก localStorage หรือแสดงค่าเริ่มต้น -->
+                โหลดข้อมูล...
+            </div>
+            <div style="margin-top: 40px; padding: 20px; background: var(--surface-color); border-radius: 12px; border: 1px solid var(--border-color);">
+                <h3>รายละเอียดเพิ่มเติม</h3>
+                <p>ที่นี่คุณสามารถใส่เนื้อหาเชิงลึก ประสบการณ์การทำงาน หรือประวัติการศึกษาของคุณได้</p>
+                <p>คุณสามารถขยายความจากหน้าหลักเพื่อให้ผู้อ่านรู้จักคุณมากขึ้นในส่วนนี้</p>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contentDiv = document.getElementById('detail-content');
+            const savedData = localStorage.getItem('portfolioDataV2');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                if (data.about) {
+                    contentDiv.innerHTML = data.about;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
